@@ -170,9 +170,19 @@
             </div>
 
             <div class="form-group">
-              <label for="tf-fahrzeug">4. Gewünschtes Fahrzeug *</label>
-              <select id="tf-fahrzeug" name="fahrzeug" required></select>
+              <label for="tf-gaeste">4. Wie viele Gäste fahren mit? *</label>
+              <select id="tf-gaeste" name="gaeste" required>
+                <option value="1">1 Gast</option>
+                <option value="2">2 Gäste</option>
+                <option value="3">3 Gäste</option>
+              </select>
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tf-fahrzeug">Gewünschtes Fahrzeug *</label>
+            <select id="tf-fahrzeug" name="fahrzeug" required></select>
+            <div id="tf-gaeste-hint" class="guest-hint" aria-live="polite"></div>
           </div>
 
           <div class="info-banner" id="tf-zeitplan" aria-live="polite" style="margin-bottom:20px;">

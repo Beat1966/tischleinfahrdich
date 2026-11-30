@@ -16,6 +16,8 @@
   const elLocation = document.getElementById('tf-abholort');
   const elTarget = document.getElementById('tf-ziel');
   const elVehicle = document.getElementById('tf-fahrzeug');
+  const elGuests = document.getElementById('tf-gaeste');
+  const elGuestHint = document.getElementById('tf-gaeste-hint');
   const elVoucher = document.getElementById('tf-gutschein');
   const elRecipientWrap = document.getElementById('tf-empfaenger-wrap');
   const elRecipient = document.getElementById('tf-empfaenger');
@@ -52,6 +54,29 @@
     if (diff === 0) diff = 7; // frühestens nächster Freitag
     d.setDate(d.getDate() + diff);
     return d;
+  }
+
+
+  // Fahrzeuge mit zu wenig Plätzen sperren
+  function applyGuestFilter() {
+    if (!appConfig || !elGuests) return;
+    const n = parseInt(elGuests.value, 10) || 1;
+    let switched = false;
+    Array.from(elVehicle.options).forEach(opt => {
+      const f = appConfig.fahrzeuge.find(x => x.id === opt.value);
+      const ok = !f || f.plaetze >= n;
+      opt.disabled = !ok;
+      if (!ok && opt.selected) switched = true;
+    });
+    if (switched) {
+      const fit = appConfig.fahrzeuge.find(x => x.plaetze >= n);
+      if (fit) elVehicle.value = fit.id;
+    }
+    if (n > 1) {
+      elGuestHint.textContent = `Für ${n} Gäste steht nur der Peugeot 203 C zur Verfügung. Die übrigen Fahrzeuge haben Platz für 1 Gast.`;
+    } else {
+      elGuestHint.textContent = '';
+    }
   }
 
   function formatCHF(amount) {
@@ -125,10 +150,15 @@
     cfg.fahrzeuge.forEach(f => {
       const opt = document.createElement('option');
       opt.value = f.id;
-      const platz = f.plaetze === 1 ? '1 Gast' : `bis zu ${f.plaetze} Gäste`;
-      opt.textContent = `${f.name} (${platz}, nach Verfügbarkeit)`;
+      const platz = f.plaetze === 1 ? '1 Platz' : `1–${f.plaetze} Plätze`;
+      opt.textContent = `${f.name} (${platz})`;
       elVehicle.appendChild(opt);
     });
+    if (elGuests) {
+      elGuests.addEventListener('change', applyGuestFilter);
+      elVehicle.addEventListener('change', applyGuestFilter);
+      applyGuestFilter();
+    }
 
     // URL-Parameter ?ziel= und ?gutschein=1 auswerten
     const params = new URLSearchParams(window.location.search);
@@ -241,7 +271,8 @@
       zielId: zielObj ? zielObj.id : elTarget.value,
       zielName: zielObj ? zielObj.label : elTarget.value,
       fahrzeugId: fzObj ? fzObj.id : elVehicle.value,
-      fahrzeugName: fzObj ? fzObj.name : elVehicle.value,
+      anzahlGaeste: elGuests ? parseInt(elGuests.value, 10) : 1,
+      fahrzeugName: (fzObj ? fzObj.name : elVehicle.value) + (elGuests ? ` (${elGuests.value} ${elGuests.value === '1' ? 'Gast' : 'Gäste'})` : ''),
       alsGutschein: elVoucher.checked,
       empfaengerName: elVoucher.checked ? elRecipient.value.trim() : '',
       hinweise: elNotes.value.trim(),
@@ -287,6 +318,7 @@
       `Verrechnete Fahrzeit: ${d.dauerStunden} Stunde(n), hin und zurück`,
       `Treffpunkt: ${d.abholort}${d.wunschortAdresse ? ' – Adresse: ' + d.wunschortAdresse : ''}`,
       `Ziel: ${d.zielName}`,
+      `Anzahl Gäste: ${d.anzahlGaeste}`,
       `Gewünschtes Fahrzeug: ${d.fahrzeugName} (nach Verfügbarkeit)`,
       `Als Gutschein (PDF per E-Mail): ${d.alsGutschein ? 'Ja' : 'Nein'}${d.empfaengerName ? ' – für ' + d.empfaengerName : ''}`,
       `Ernährungswünsche / Allergien / Mobilität: ${d.hinweise || 'Keine Angaben'}`,
