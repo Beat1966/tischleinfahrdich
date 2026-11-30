@@ -1066,14 +1066,18 @@ summary:focus-visible {
 }
 
 /* Sitzplatz-Badge */
-.media-card, .vehicle-detail-card { position: relative; }
 .seat-badge {
-  position: absolute; top: 12px; left: 12px; z-index: 2;
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 999px;
-  background: var(--gruen, #2F4A3A); color: #F4EEE2;
-  font-size: 14px; font-weight: 700; letter-spacing: .3px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  display: inline-flex; align-items: center; gap: 7px;
+  margin: 0 0 12px;
+  padding: 5px 12px 5px 10px; border-radius: 999px;
+  border: 1px solid #B08D57;
+  background: rgba(176,141,87,.08);
+  color: var(--gruen, #2F4A3A);
+  font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase;
+  line-height: 1.2;
 }
-.seat-badge--multi { background: #A0612B; color: #fff; }
+.seat-badge svg { width: 14px; height: 14px; color: #B08D57; flex: none; }
+.seat-badge--multi { background: #A0612B; border-color: #A0612B; color: #fff; }
+.seat-badge--multi svg { color: #F4EEE2; }
+.media-card-body .seat-badge + h3, .vehicle-detail-body .seat-badge + h2 { margin-top: 0; }
 .guest-hint { margin-top: 6px; font-size: 14px; color: #A0612B; font-weight: 600; }
