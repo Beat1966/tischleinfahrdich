@@ -166,6 +166,11 @@
     if (zielParam && cfg.ziele.some(z => z.id === zielParam)) {
       elTarget.value = zielParam;
     }
+    const fzParam = params.get('fahrzeug');
+    if (fzParam && cfg.fahrzeuge.some(f => f.id === fzParam)) {
+      elVehicle.value = fzParam;
+      if (elGuests) applyGuestFilter();
+    }
     if (params.get('gutschein') === '1') {
       elVoucher.checked = true;
       elRecipientWrap.classList.remove('hidden');

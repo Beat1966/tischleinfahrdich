@@ -1081,3 +1081,14 @@ summary:focus-visible {
 .seat-badge--multi svg { color: #F4EEE2; }
 .media-card-body .seat-badge + h3, .vehicle-detail-body .seat-badge + h2 { margin-top: 0; }
 .guest-hint { margin-top: 6px; font-size: 14px; color: #A0612B; font-weight: 600; }
+
+/* Klickbare Fahrzeug-Kacheln */
+.media-card { position: relative; transition: transform .2s ease, box-shadow .2s ease; }
+.media-card:has(.card-link):hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(43,36,32,.12); }
+.card-link { color: inherit; text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.card-link:focus-visible { outline: none; }
+.media-card:has(.card-link:focus-visible) { outline: 3px solid #A0612B; outline-offset: 3px; }
+.card-more { display: inline-block; margin-top: 2px; font-size: 14px; font-weight: 600; color: #A0612B; }
+.media-card:has(.card-link):hover .card-more { text-decoration: underline; }
+.vehicle-detail-card { scroll-margin-top: 110px; }
